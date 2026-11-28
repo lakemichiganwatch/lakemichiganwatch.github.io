@@ -137,7 +137,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 </main>
 <script>
 // Paste the two links here to turn reporting on.
-var FORM_URL = "";   // the Google Form's share link
+var FORM_URL = "https://docs.google.com/forms/d/1z1JNVRyrTTgSmqXYNfn8tvF_bUB41FUpBbD3ROjjxzU/viewform";   // the Google Form's share link
 var SHEET_CSV = "";  // the response sheet, published to the web as CSV
 
 (function(){
@@ -166,7 +166,7 @@ var SHEET_CSV = "";  // the response sheet, published to the web as CSV
     var h=rows.shift();
     var cWhen=col(h,"when"),cWhere=col(h,"where"),cWhat=col(h,"what"),cNote=col(h,"detail"),cCall=col(h,"call"),cStamp=col(h,"timestamp");
     var items=rows.map(function(r){
-      var when=(cWhen>-1&&r[cWhen])||(cStamp>-1&&r[cStamp])||"";
+      var when=(cStamp>-1&&r[cStamp])||"";
       return{when:when,t:Date.parse(when),place:r[cWhere]||"",kind:r[cWhat]||"",note:r[cNote]||"",called:/^y/i.test(r[cCall]||"")};
     }).filter(function(x){return x.note||x.kind});
     items.sort(function(a,b){return (b.t||0)-(a.t||0)});
