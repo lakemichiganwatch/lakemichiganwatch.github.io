@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lake Michigan Watch</title>
+<meta name="description" content="What people are seeing in the water along Lake Michigan's industrial shoreline, from Whiting to Portage.">
+<style>
+:root{
+  --bg:#f3f5f4; --ink:#16201f; --muted:#5d6b69; --line:#cdd5d3; --field:#ffffff;
+  --accent:#0b5d66; --warn:#9a4a00; --warn-bg:#f6e9d8;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0f1716; --ink:#e4ebe9; --muted:#93a3a0; --line:#2a3836; --field:#172120;
+    --accent:#6fc3cc; --warn:#f0b06a; --warn-bg:#2b2114; color-scheme:dark}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+main{max-width:640px;margin:0 auto;padding:28px 18px 64px;display:flex;flex-direction:column;gap:36px}
+h1{font:600 26px/1.15 var(--sans);margin:0;letter-spacing:-.01em}
+h2{font:500 12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+.lede{color:var(--muted);margin-top:8px;max-width:58ch}
+.strip{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono)}
+.strip div{display:flex;flex-direction:column;gap:2px}
+.strip b{font:500 22px/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.strip span{font-size:12px;color:var(--muted)}
+.notice{background:var(--warn-bg);color:var(--warn);border-left:3px solid var(--warn);padding:10px 12px;font-size:14px}
+.btn{display:inline-block;font:500 15px var(--sans);border-radius:4px;background:var(--ink);color:var(--bg);padding:11px 16px;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ol.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+ol.feed li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font:12px var(--mono);color:var(--muted)}
+.meta time{color:var(--ink);font-weight:500}
+.tag{border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.tag.called{border-color:var(--accent);color:var(--accent)}
+.note{white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{color:var(--muted);padding:14px 0}
+ul.plain{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.plain li{padding-left:14px;border-left:2px solid var(--line)}
+ul.plain b{font-weight:600}
+.yr{font:500 12px var(--mono);color:var(--muted);margin-right:6px}
+.phone{font:500 18px var(--mono);font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Lake Michigan Watch</h1>
+  <p class="lede">What people are seeing in the water along Lake Michigan's industrial shoreline, from Whiting to Portage. Kept by Great Lakes surfers and swimmers.</p>
+  <div class="strip" id="strip" hidden>
+    <div><b id="n30">0</b><span>reports, last 30 days</span></div>
+    <div><b id="nAll">0</b><span>reports, all time</span></div>
+    <div><b id="last">None yet</b><span>most recent</span></div>
+  </div>
+</header>
+
+<section aria-labelledby="h-report">
+  <h2 id="h-report">Post a report</h2>
+  <p id="formOn" hidden><a class="btn" id="formLink" href="#" target="_blank" rel="noopener">Post a report</a><br><span class="small">Opens a short form. No account, no login, no name. Reports are anonymous.</span></p>
+  <p class="notice" id="formOff">The report form is being set up. Until it opens, call anything you see in to the spill lines below.</p>
+</section>
+
+<section aria-labelledby="h-feed" id="feedSec" hidden>
+  <h2 id="h-feed">Reports</h2>
+  <p class="notice">These are firsthand observations from people in the water. Nobody has verified them, and a smell or a rash does not prove a discharge. Check the official records below.</p>
+  <ol class="feed" id="feed"></ol>
+  <p class="empty" id="empty">Loading reports…</p>
+</section>
+
+<section aria-labelledby="h-act">
+  <h2 id="h-act">If you see something</h2>
+  <ul class="plain">
+    <li><b>Call Indiana's 24-hour spill line.</b><br><a class="phone" href="tel:+18882337745">888-233-7745</a><br><span class="small">Indiana Department of Environmental Management (IDEM). A call creates an official record. A post here does not.</span></li>
+    <li><b>Oil or chemicals in the lake: call the National Response Center.</b><br><a class="phone" href="tel:+18004248802">800-424-8802</a><br><span class="small">Federal line, staffed by the Coast Guard, open all hours.</span></li>
+    <li><b>Take a photo or video</b> that shows the water and a landmark. Note the time, the wind, and which way the water was moving.</li>
+    <li><b>Then post a report</b> so the next person heading out can see it.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-check">
+  <h2 id="h-check">Check before you paddle out</h2>
+  <ul class="plain">
+    <li><a href="https://www.in.gov/idem/cleanups/investigation-and-cleanup-programs/emergency-response/">IDEM spill reports</a><br><span class="small">Lists of every spill reported to the state.</span></li>
+    <li><a href="https://echo.epa.gov/">EPA ECHO</a><br><span class="small">Each plant's self-reported permit violations. Search by facility name, or by permit number: the BP Whiting refinery is IN0000108. Records lag by weeks, so this shows patterns, not today's water.</span></li>
+    <li><a href="https://www.in.gov/idem/resources/lake-michigan-sites-of-interest/bp-products-north-america-whiting-refinery">IDEM's BP Whiting page</a><br><span class="small">Inspection reports, with an email sign-up for updates.</span></li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-record">
+  <h2 id="h-record">What is on the record</h2>
+  <ul class="plain">
+    <li><span class="yr">Every day</span>The plants hold state permits that allow them to release set amounts of pollutants into the lake. Most of what goes in is legal.</li>
+    <li><span class="yr">2017</span>A pipe failure at U.S. Steel's Portage plant sent hexavalent chromium into a waterway that feeds a surf break. Beaches closed.</li>
+    <li><span class="yr">2019</span>BP Whiting went over its daily wastewater limit three times in one summer. The largest release was more than 26,000 pounds against a limit near 5,700.</li>
+    <li><span class="yr">To 2022</span>Surfrider's Clean Water Act suit against U.S. Steel ended in a $600,000 fine plus $1.2 million for cleanup and beach water testing. The testing ran three years and stopped in 2022.</li>
+    <li><span class="yr">2023</span>BP agreed to a $40 million federal penalty over benzene and other releases at Whiting.</li>
+    <li><span class="yr">2026</span>IDEM renewed BP Whiting's discharge permit in March, including its mercury variance.</li>
+    <li><span class="yr">Not confirmed</span>That Whiting has a spill every other month and hides it. What the record shows is that exceedances happen several times a year, companies report them themselves, and the reports reach the public late.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-soil">
+  <h2 id="h-soil">On land: lead in Whiting and Hammond yards</h2>
+  <ul class="plain">
+    <li><span class="yr">Source</span>Federated Metals ran a smelter on the Hammond and Whiting border from 1937 to 1983. Lead and arsenic from it settled into soil in the surrounding neighborhoods. It became a federal Superfund site in September 2023.</li>
+    <li><span class="yr">Aug 5, 2026</span>EPA issued an interim cleanup decision covering about 160 residential properties. It is a first group, limited to yards EPA had already sampled.</li>
+    <li><span class="yr">Threshold</span>A yard qualifies if sampling found lead above 200 parts per million.</li>
+    <li><span class="yr">Method</span>Crews dig out the contaminated soil, haul it away and restore the yard.</li>
+    <li><span class="yr">Timing</span>EPA's schedule estimates digging will start between June and August 2027.</li>
+    <li><span class="yr">Already done</span>EPA cleaned 33 priority yards in 2018 and 2019. The City of Hammond reported cleaning 69 more by 2024.</li>
+    <li><span class="yr">Still open</span>EPA is still investigating whether more properties are contaminated and says a second cleanup plan for the wider residential area will follow.</li>
+    <li><a href="https://www.epa.gov/superfund/federated-metals">EPA's Federated Metals page</a><br><span class="small">Decision documents, maps and the site contact. EPA Region 5 line: 800-621-8431, weekdays.</span></li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-org">
+  <h2 id="h-org">How to push on this</h2>
+  <ul class="plain">
+    <li><b>Comment on permits.</b> Discharge permits come up for renewal every five years and IDEM takes public comment. Anyone can comment, Illinois residents included.</li>
+    <li><b>Join groups already on it.</b> Surfrider Chicago, Just Transition Northwest Indiana, Save the Dunes, and the Environmental Law &amp; Policy Center all worked on the BP permit.</li>
+    <li><b>Indiana legislators set the rules.</b> If you live, work or have family in Lake or Porter County, your state representative and senator are the ones to call.</li>
+    <li><b>Keep the log going.</b> A dated run of reports from many people is what reporters, lawyers and regulators ask for first.</li>
+  </ul>
+</section>
+
+<footer>Record sources: Interlochen Public Radio, "For the Fun of the Surf" (March 2026); Indiana Public Media; Associated Press; IDEM public notices; U.S. EPA Superfund site records. A community project. Not affiliated with any agency or company.</footer>
+
+</main>
+<script>
+// Paste the two links here to turn reporting on.
+var FORM_URL = "";   // the Google Form's share link
+var SHEET_CSV = "";  // the response sheet, published to the web as CSV
+
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+  if(/^https:\/\//.test(FORM_URL)){$("formLink").href=FORM_URL;$("formOn").hidden=false;$("formOff").hidden=true}
+  if(!/^https:\/\//.test(SHEET_CSV))return;
+  $("feedSec").hidden=false;$("strip").hidden=false;
+
+  function parseCSV(t){
+    var rows=[],row=[],cur="",q=false;
+    for(var i=0;i<t.length;i++){var c=t[i];
+      if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+      else if(c==='"')q=true;
+      else if(c===","){row.push(cur);cur=""}
+      else if(c==="\n"){row.push(cur);rows.push(row);row=[];cur=""}
+      else if(c!=="\r")cur+=c}
+    if(cur!==""||row.length){row.push(cur);rows.push(row)}
+    return rows;
+  }
+  function col(head,word){for(var i=0;i<head.length;i++)if(head[i].toLowerCase().indexOf(word)>-1)return i;return -1}
+
+  fetch(SHEET_CSV,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    var rows=parseCSV(t);if(!rows.length)throw 0;
+    var h=rows.shift();
+    var cWhen=col(h,"when"),cWhere=col(h,"where"),cWhat=col(h,"what"),cNote=col(h,"detail"),cCall=col(h,"call"),cStamp=col(h,"timestamp");
+    var items=rows.map(function(r){
+      var when=(cWhen>-1&&r[cWhen])||(cStamp>-1&&r[cStamp])||"";
+      return{when:when,t:Date.parse(when),place:r[cWhere]||"",kind:r[cWhat]||"",note:r[cNote]||"",called:/^y/i.test(r[cCall]||"")};
+    }).filter(function(x){return x.note||x.kind});
+    items.sort(function(a,b){return (b.t||0)-(a.t||0)});
+    var now=Date.now(),n30=0,feed=$("feed");
+    items.forEach(function(x){
+      if(x.t&&now-x.t<30*864e5)n30++;
+      var li=el("li"),meta=el("div","meta");
+      meta.appendChild(el("time",null,x.t?new Date(x.t).toLocaleString(undefined,{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}):(x.when||"Unknown time")));
+      if(x.place)meta.appendChild(el("span","tag",x.place));
+      if(x.kind)meta.appendChild(el("span","tag",x.kind));
+      if(x.called)meta.appendChild(el("span","tag called","Called in"));
+      li.appendChild(meta);
+      if(x.note)li.appendChild(el("p","note",x.note));
+      feed.appendChild(li);
+    });
+    $("nAll").textContent=items.length;$("n30").textContent=n30;
+    if(items.length&&items[0].t)$("last").textContent=new Date(items[0].t).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+    $("empty").hidden=items.length>0;
+    if(!items.length)$("empty").textContent="No reports yet. The first one sets the baseline.";
+  }).catch(function(){$("empty").textContent="Reports can't be loaded right now. Try again in a bit."});
+})();
+</script>
+</body>
+</html>
