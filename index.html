@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lake Michigan Watch</title>
 <meta name="description" content="What people are seeing in the water along Lake Michigan's industrial shoreline, from Whiting to Portage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f3f5f4; --ink:#16201f; --muted:#5d6b69; --line:#cdd5d3; --field:#ffffff;
@@ -48,6 +50,16 @@ ul.plain b{font-weight:600}
 .small{font-size:14px;color:var(--muted)}
 footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
 [hidden]{display:none!important}
+/* Palette and type */
+:root{--bg:#ffffff;--ink:#000000;--muted:#4a5560;--line:#d5dde3;--field:#ffffff;--accent:#0073BE;--sans:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;--display:"Bebas Neue","Roboto",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root{--bg:#000000;--ink:#ffffff;--muted:#a9b4bd;--line:#26323b;--field:#0c1318;--accent:#4da9e6}}
+h1{font:400 46px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;color:var(--accent)}
+h2{font:400 21px/1.1 var(--display);letter-spacing:.06em;color:var(--ink);border-bottom:2px solid var(--accent)}
+.btn{background:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.btn{color:#000}}
+.strip b{font:700 22px/1.1 var(--sans)}
+.phone{font:700 18px var(--sans)}
+.yr{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.04em}
 </style>
 </head>
 <body>
