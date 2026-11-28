@@ -60,6 +60,10 @@ h2{font:400 21px/1.1 var(--display);letter-spacing:.06em;color:var(--ink);border
 .strip b{font:700 22px/1.1 var(--sans)}
 .phone{font:700 18px var(--sans)}
 .yr{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.04em}
+.box{margin-top:10px;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:14px;background:var(--field)}
+.box .boxhead{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
+.box ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+ul.plain .box li{padding:0;border:0}
 </style>
 </head>
 <body>
@@ -101,7 +105,15 @@ h2{font:400 21px/1.1 var(--display);letter-spacing:.06em;color:var(--ink);border
 <section aria-labelledby="h-check">
   <h2 id="h-check">Check before you paddle out</h2>
   <ul class="plain">
-    <li><a href="https://www.in.gov/idem/cleanups/investigation-and-cleanup-programs/emergency-response/">IDEM spill reports</a><br><span class="small">Lists of every spill reported to the state.</span></li>
+    <li><a href="https://www.in.gov/idem/cleanups/investigation-and-cleanup-programs/emergency-response/">IDEM spill reports</a><br><span class="small">Lists of every spill reported to the state.</span>
+      <div class="box">
+        <p class="boxhead">Three most recent lakeshore entries. IDEM's file runs through Oct 1, 2026.</p>
+        <ul>
+          <li><b>Sep 25, 2026</b> Portage, 42 Shell Drive. No material listed. Still open.</li>
+          <li><b>Sep 20, 2026</b> Whiting, 2815 Indianapolis Blvd. Sulfur dioxide, 500 pounds, industrial source. Closed.</li>
+          <li><b>Sep 12, 2026</b> Gary, 8127 Lake Shore Drive. Oil and grease. Closed.</li>
+        </ul>
+      </div></li>
     <li><a href="https://echo.epa.gov/">EPA ECHO</a><br><span class="small">Each plant's self-reported permit violations. Search by facility name, or by permit number: the BP Whiting refinery is IN0000108. Records lag by weeks, so this shows patterns, not today's water.</span></li>
     <li><a href="https://www.in.gov/idem/resources/lake-michigan-sites-of-interest/bp-products-north-america-whiting-refinery">IDEM's BP Whiting page</a><br><span class="small">Inspection reports, with an email sign-up for updates.</span></li>
   </ul>
